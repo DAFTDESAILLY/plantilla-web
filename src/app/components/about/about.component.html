@@ -1,0 +1,59 @@
+<section class="about-editorial" id="about">
+    <div class="container">
+        <div class="about-header" data-aos="fade-up">
+            <span class="subtitle">{{ translationService.txt().about.subtitle }}</span>
+            <h2>{{ translationService.txt().about.title }}</h2>
+            <div class="gold-line"></div>
+            <p class="intro">{{ translationService.txt().about.intro }}</p>
+        </div>
+
+        <div class="editorial-grid">
+            <!-- Mission -->
+            <div class="editorial-item" data-aos="fade-right">
+                <div class="image-wrapper">
+                    <img src="assets/images/mission.png" alt="Misión Make Love Style" loading="lazy">
+                </div>
+                <div class="content">
+                    <div class="number">01</div>
+                    <h3>{{ translationService.txt().about.mission.title }}</h3>
+                    <p>{{ translationService.txt().about.mission.desc }}</p>
+                </div>
+            </div>
+
+            <!-- Vision -->
+            <div class="editorial-item" data-aos="fade-left" data-aos-delay="200">
+                <div class="content">
+                    <div class="number">02</div>
+                    <h3>{{ translationService.txt().about.vision.title }}</h3>
+                    <p>{{ translationService.txt().about.vision.desc }}</p>
+                </div>
+                <div class="image-wrapper">
+                    <img src="assets/images/vision.png" alt="Visión Make Love Style" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="values-section" data-aos="fade-up" data-aos-delay="300">
+            <div class="values-header">
+                <h3>{{ translationService.txt().about.values.title }}</h3>
+                <div class="line"></div>
+            </div>
+            <div class="values-grid">
+                <div class="value-pill" *ngFor="let value of translationService.txt().about.values.items"
+                    (click)="selectValue(value)">
+                    {{ value.title }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Executive Modal -->
+        <div class="modal-overlay" *ngIf="selectedValue" (click)="closeModal()">
+            <div class="modal-card" (click)="$event.stopPropagation()">
+                <button class="close-btn" (click)="closeModal()">×</button>
+                <h3>{{ selectedValue.title }}</h3>
+                <div class="gold-line"></div>
+                <p>{{ selectedValue.description }}</p>
+            </div>
+        </div>
+    </div>
+</section>

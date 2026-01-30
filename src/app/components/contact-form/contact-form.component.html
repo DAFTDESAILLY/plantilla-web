@@ -1,0 +1,46 @@
+<form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="executive-form">
+    <div class="form-group">
+        <label for="name">{{ translationService.txt().contact.form.name }}</label>
+        <input type="text" id="name" formControlName="name"
+            [placeholder]="translationService.txt().contact.form.namePlaceholder">
+        <div class="error" *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+            {{ translationService.txt().contact.form.nameError }}
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="email">{{ translationService.txt().contact.form.email }}</label>
+        <input type="email" id="email" formControlName="email"
+            [placeholder]="translationService.txt().contact.form.emailPlaceholder">
+        <div class="error" *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+            {{ translationService.txt().contact.form.emailError }}
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="subject">{{ translationService.txt().contact.form.subject }}</label>
+        <input type="text" id="subject" formControlName="subject"
+            [placeholder]="translationService.txt().contact.form.subjectPlaceholder">
+        <div class="error" *ngIf="contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched">
+            {{ translationService.txt().contact.form.subjectError }}
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="message">{{ translationService.txt().contact.form.message }}</label>
+        <textarea id="message" formControlName="message" rows="4"
+            [placeholder]="translationService.txt().contact.form.messagePlaceholder"></textarea>
+        <div class="error" *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched">
+            {{ translationService.txt().contact.form.messageError }}
+        </div>
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="submitting">
+        <span *ngIf="!submitting">{{ translationService.txt().contact.form.submit }}</span>
+        <span *ngIf="submitting">{{ translationService.txt().contact.form.sending }}</span>
+    </button>
+
+    <div class="success-message" *ngIf="submitted">
+        {{ translationService.txt().contact.form.success }}
+    </div>
+</form>

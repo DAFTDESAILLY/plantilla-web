@@ -1,0 +1,33 @@
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <!-- Placeholder for Logo -->
+            <h1>MAKE LOVE STYLE</h1>
+        </div>
+
+        <div class="header-actions">
+            <!-- Hamburger Button -->
+            <button class="hamburger" (click)="toggleMenu()" [class.active]="isMenuOpen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Navigation (Desktop & Mobile) -->
+        <nav class="nav" [class.open]="isMenuOpen">
+            <ul>
+                <li><a href="#hero" (click)="closeMenu()">{{ translationService.txt().nav.home }}</a></li>
+                <li><a href="#about" (click)="closeMenu()">{{ translationService.txt().nav.about }}</a></li>
+                <li><a href="#catalog" (click)="closeMenu()">{{ translationService.txt().nav.catalog }}</a></li>
+                <li><a href="#contact" (click)="closeMenu()">{{ translationService.txt().nav.contact }}</a></li>
+                <!-- Language Toggle moved here -->
+                <li>
+                    <button class="lang-toggle" (click)="translationService.toggleLang()">
+                        {{ translationService.currentLang() === 'es' ? 'EN' : 'ES' }}
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>

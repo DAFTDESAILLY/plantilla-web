@@ -1,0 +1,58 @@
+<section class="catalog" id="catalog">
+    <div class="container">
+        <div class="catalog-header" data-aos="fade-up">
+            <h2>{{ translationService.txt().catalog.title }}</h2>
+            <div class="divider"></div>
+            <p>{{ translationService.txt().catalog.subtitle }}</p>
+        </div>
+
+        <!-- Iterate over categories -->
+        @for (category of categories() | keyvalue; track category.key) {
+        <div class="category-section" data-aos="fade-up">
+            <h3 class="category-title">{{ category.key }}</h3>
+
+            <div class="gallery-grid">
+                @for (product of category.value; track product.id) {
+                <div class="gallery-card">
+                    <!-- Image Background (Intact) -->
+                    <div class="image-bg" [style.background-image]="'url(' + product.image + ')'"></div>
+
+                    <!-- Dark Gradient Overlay -->
+                    <div class="card-overlay"></div>
+
+                    <!-- Content -->
+                    <div class="card-content">
+                        <div class="header">
+                            <h4>{{ product.title }}</h4>
+                            <div class="gold-indicator"></div>
+                        </div>
+
+                        <div class="reveal-details">
+                            <p class="description">{{ product.shortDescription }}</p>
+
+                            <details class="accordion">
+                                <summary>{{ translationService.txt().catalog.card.specs }} <span class="plus">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <ul>
+                                        @for (sub of product.subProducts; track sub.name) {
+                                        <li>
+                                            <strong>{{ sub.name }}:</strong> {{ sub.description }}
+                                        </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </details>
+
+                            <a [href]="getWhatsAppLink(product.title)" target="_blank" class="cotizar-btn">
+                                {{ translationService.txt().catalog.card.quote }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</section>

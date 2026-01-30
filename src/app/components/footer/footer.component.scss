@@ -1,0 +1,177 @@
+.footer {
+    background-color: #080808;
+    color: var(--text-muted);
+    padding-top: 6rem;
+    border-top: 1px solid rgba(197, 160, 89, 0.2);
+    font-size: 1rem;
+
+    .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem 5rem 2rem;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 4rem;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .footer-col {
+            h3 {
+                color: #fff;
+                font-family: var(--font-heading);
+                font-size: 1.4rem;
+                margin-bottom: 2rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* Brand Column */
+        .brand-col {
+            .logo h2 {
+                color: var(--accent-gold);
+                font-family: var(--font-heading);
+                font-size: 1.8rem;
+                margin: 0 0 1.5rem 0;
+                letter-spacing: 2px;
+            }
+
+            .tagline {
+                line-height: 1.8;
+                margin-bottom: 2rem;
+                max-width: 400px;
+
+                @media (max-width: 900px) {
+                    margin: 0 auto 2rem auto;
+                }
+            }
+
+            .social-links {
+                display: flex;
+                gap: 1rem;
+
+                @media (max-width: 900px) {
+                    justify-content: center;
+                }
+
+                .social-icon {
+                    width: 40px;
+                    height: 40px;
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #fff;
+                    text-decoration: none;
+                    border-radius: 50%;
+                    font-size: 0.8rem;
+                    transition: all 0.3s ease;
+
+                    &:hover {
+                        background-color: var(--accent-gold);
+                        border-color: var(--accent-gold);
+                        color: #000;
+                        transform: translateY(-3px);
+                    }
+                }
+            }
+        }
+
+        /* Nav Column */
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                margin-bottom: 1rem;
+
+                a {
+                    color: #aaa;
+                    text-decoration: none;
+                    transition: color 0.3s;
+                    font-size: 1rem;
+
+                    &:hover {
+                        color: var(--accent-gold);
+                        padding-left: 5px;
+                    }
+                }
+            }
+        }
+
+        /* Contact Column */
+        .contact-details {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+                color: #ccc;
+
+                @media (max-width: 900px) {
+                    justify-content: center;
+                    flex-direction: column;
+                    gap: 0.5rem;
+                }
+
+                .icon {
+                    font-size: 1.2rem;
+                }
+            }
+        }
+    }
+
+    .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 2rem 0;
+        background-color: #050505;
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+
+            @media (max-width: 768px) {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .legal-links {
+            a {
+                color: #666;
+                text-decoration: none;
+                font-size: 0.85rem;
+                transition: color 0.3s;
+
+                &:hover {
+                    color: #fff;
+                }
+            }
+
+            .separator {
+                margin: 0 10px;
+                color: #444;
+            }
+        }
+    }
+}
